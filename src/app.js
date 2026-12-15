@@ -5,6 +5,7 @@ window.SJ_OK = true;
 /* ================= Réglages ================= */
 const NS = 'soireejeux-v1-k7q3';            // préfixe des canaux
 let BROKERS = [                             // relais temps réel publics, utilisés en même temps
+  'wss://mqtt.eclipseprojects.io:443/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
   'wss://broker.emqx.io:8084/mqtt',
   'wss://test.mosquitto.org:8081/mqtt'
@@ -76,7 +77,7 @@ const anyUp = () => conns.some(x => x.up);
 function netChanged() {
   netState = anyUp() ? 'ok' : (netState === 'wait' ? 'wait' : 'down');
   document.body.classList.toggle('net-off', netState !== 'ok');
-  render();
+  render(true);
 }
 function startNet() {
   if (typeof mqtt === 'undefined') { netState = 'down'; return; }
@@ -603,7 +604,7 @@ function render(force) {
   reflexSync();
 }
 
-const netBadge = () => `<p class="netb ${netState}">${netState === 'ok' ? 'Serveur de jeu connecté' : netState === 'wait' ? 'Connexion au serveur de jeu…' : 'Serveur de jeu injoignable : vérifie ta connexion internet'}</p>`;
+const netBadge = () => `<p class="netb ${netState}">${netState === 'ok' ? 'Serveur de jeu connecté' : netState === 'wait' ? 'Connexion au serveur de jeu…' : 'Serveur de jeu injoignable : essaie en 4G ou un autre Wi-Fi'} <small>(${conns.filter(x => x.up).length}/${conns.length})</small></p>`;
 
 function vGate() {
   return `<section class="hero"><h1>${esc(cfg.title)}</h1></section>
