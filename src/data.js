@@ -1,5 +1,72 @@
 // Banques de questions. Ajoute ou modifie librement les phrases ici.
 window.DATA = {
+  // Le mot sur le front : listes de mots par thème
+  front: {
+    animaux: { label: 'Animaux', items: ['Girafe','Pingouin','Kangourou','Crocodile','Éléphant','Hérisson','Pieuvre','Flamant rose','Paresseux','Chauve-souris','Panda','Escargot','Zèbre','Requin','Perroquet','Chameau','Koala','Dauphin','Tortue','Lapin','Gorille','Hibou','Méduse','Renard','Cochon','Écureuil','Loup','Abeille','Lion','Canard'] },
+    objets: { label: 'Objets', items: ['Parapluie','Brosse à dents','Télécommande','Aspirateur','Cadenas','Trampoline','Grille-pain','Sèche-cheveux','Boussole','Échelle','Ventilateur','Lunettes de soleil','Casque audio','Chaussette','Bougie','Valise','Tire-bouchon','Micro-ondes','Ballon','Ciseaux','Montre','Oreiller','Clé','Miroir','Trottinette','Appareil photo','Poêle','Guitare','Raquette','Coussin'] },
+    metiers: { label: 'Métiers', items: ['Pompier','Dentiste','Boulanger','Astronaute','Policier','Chirurgien','Plombier','Professeur','Pilote','Coiffeur','Magicien','Journaliste','Facteur','Infirmier','Avocat','Cuisinier','Vétérinaire','Chauffeur de taxi','Clown','Footballeur','Jardinier','Électricien','Photographe','Serveur','Maçon','Pharmacien','Archéologue','DJ','Mannequin','Détective'] },
+    celebrites: { label: 'Célébrités', items: ['Kylian Mbappé','Zinédine Zidane','Beyoncé','Michael Jackson','Napoléon','Albert Einstein','Omar Sy','Céline Dion','Elon Musk','Lionel Messi','Cristiano Ronaldo','Taylor Swift','Jul','Aya Nakamura','Shakira','Barack Obama','Charlie Chaplin','Rihanna','Johnny Hallyday','Squeezie','Teddy Riner','Louis XIV','Marilyn Monroe','Jean Dujardin','Mozart','Picasso','Léonard de Vinci','Kev Adams','Angèle','Stromae'] },
+    films: { label: 'Films & séries', items: ['Titanic','Harry Potter','Le Roi Lion','Star Wars','La Reine des neiges','Avatar','Spider-Man','Shrek','Intouchables','Astérix','Toy Story','Jurassic Park','Matrix','Batman','La Casa de Papel','Stranger Things','Friends','Squid Game','Bienvenue chez les Ch\'tis','Le Seigneur des anneaux','Pirates des Caraïbes','Les Minions','Fast and Furious','Mission impossible','Kaamelott','Game of Thrones','Les Simpson','Aladdin','Mulan','Ratatouille'] },
+    nourriture: { label: 'Nourriture', items: ['Pizza','Croissant','Sushi','Raclette','Crêpe','Hamburger','Tacos','Couscous','Fondue','Spaghetti','Macaron','Kebab','Frites','Baguette','Fraise','Pastèque','Chocolat chaud','Barbe à papa','Omelette','Ratatouille','Glace à la vanille','Popcorn','Croque-monsieur','Paella','Tiramisu','Brioche','Camembert','Avocat','Banane','Hot-dog'] },
+    actions: { label: 'À mimer', items: ['Faire du ski','Se brosser les dents','Conduire une moto','Faire la vaisselle','Danser le moonwalk','Jouer de la batterie','Pêcher','Faire du yoga','Changer une couche','Monter à cheval','Plonger','Jongler','Repasser','Faire un selfie','Boxer','Tricoter','Surfer','Faire un gâteau','Prendre l\'avion','Escalader','Se maquiller','Faire du karaoké','Nager le papillon','Tondre la pelouse','Faire du vélo','Faire les courses','Jouer au bowling','Se raser','Promener un chien','Ouvrir un cadeau'] },
+    coquin: { label: 'Coquin (+18)', items: ['Rendez-vous galant','Bisou','Lune de miel','Clin d\'œil','Slow','Lingerie','Love story','Coup de foudre','Massage','Jarretière','Rouge à lèvres','Saint-Valentin','Drague','Câlin','Appli de rencontre','Suçon','Mariage','Parfum','Strip-tease','Flirt','Bain moussant','Nuit d\'hôtel','Pétales de rose','Champagne','Dîner aux chandelles'] }
+  },
+
+  // Le juste prix : [produit, enseigne, prix en euros]. Prix indicatifs, à ajuster au besoin.
+  prix: {
+    tout: { label: 'Tout', items: [
+      ['Un Big Mac (sandwich seul)', 'McDonald\'s', 5.9],
+      ['Un menu Best Of Big Mac', 'McDonald\'s', 10.5],
+      ['Une baguette tradition', 'une boulangerie de quartier', 1.3],
+      ['Un croissant au beurre', 'une boulangerie de quartier', 1.25],
+      ['Un ticket de métro à l\'unité', 'la RATP (Paris)', 2.5],
+      ['Un pass Navigo mensuel', 'Île-de-France Mobilités', 88.8],
+      ['Un iPhone 16 (128 Go) à sa sortie', 'l\'Apple Store', 969],
+      ['Des AirPods Pro 2', 'l\'Apple Store', 279],
+      ['Un MacBook Air 13 pouces (M4) à sa sortie', 'l\'Apple Store', 1199],
+      ['Une Nintendo Switch 2 à sa sortie', 'la Fnac', 469.99],
+      ['Une PlayStation 5 avec lecteur', 'la Fnac', 549.99],
+      ['Le jeu EA Sports FC (édition standard) sur PS5', 'la Fnac', 79.99],
+      ['Des Nike Air Force 1 \'07 blanches', 'Nike', 119.99],
+      ['Un abonnement Netflix Standard (sans pub), par mois', 'Netflix', 14.99],
+      ['Un sandwich kebab-frites', 'un snack', 9],
+      ['Un expresso au comptoir', 'un café parisien', 2],
+      ['Un pot de Nutella de 1 kg', 'un supermarché', 7.5],
+      ['Un pack de 6 bouteilles de Coca-Cola 1,5 L', 'un supermarché', 10],
+      ['Une place de cinéma plein tarif', 'un cinéma Pathé à Paris', 15],
+      ['Un sèche-cheveux Dyson Supersonic', 'Dyson', 449],
+      ['Une Tesla Model 3 Propulsion neuve', 'Tesla', 39990],
+      ['Un timbre lettre verte', 'La Poste', 1.39],
+      ['Un forfait de 20 heures de conduite', 'une auto-école (moyenne France)', 1800],
+      ['Un pot de glace Ben & Jerry\'s 465 ml', 'un supermarché', 7.5],
+      ['Une gourde Stanley Quencher 1,18 L', 'Stanley', 50]
+    ]}
+  },
+
+  // Les drapeaux : [code du pays, nom]
+  drapeaux: {
+    facile: { label: 'Facile', items: [
+      ['fr','France'],['de','Allemagne'],['it','Italie'],['es','Espagne'],['gb','Royaume-Uni'],['us','États-Unis'],['ca','Canada'],['br','Brésil'],
+      ['jp','Japon'],['cn','Chine'],['ma','Maroc'],['dz','Algérie'],['tn','Tunisie'],['pt','Portugal'],['be','Belgique'],['ch','Suisse'],
+      ['mx','Mexique'],['ar','Argentine'],['sn','Sénégal'],['tr','Turquie'],['gr','Grèce'],['in','Inde'],['kr','Corée du Sud'],['au','Australie'],
+      ['nl','Pays-Bas'],['se','Suède'],['ie','Irlande'],['ru','Russie'],['eg','Égypte'],['ci','Côte d\'Ivoire']
+    ]},
+    difficile: { label: 'Difficile', items: [
+      ['ro','Roumanie'],['td','Tchad'],['co','Colombie'],['ec','Équateur'],['ve','Venezuela'],['pe','Pérou'],['cl','Chili'],['uy','Uruguay'],
+      ['ml','Mali'],['gn','Guinée'],['cm','Cameroun'],['gh','Ghana'],['ng','Nigeria'],['ke','Kenya'],['et','Éthiopie'],['za','Afrique du Sud'],
+      ['pl','Pologne'],['ua','Ukraine'],['at','Autriche'],['hu','Hongrie'],['hr','Croatie'],['rs','Serbie'],['dk','Danemark'],['no','Norvège'],
+      ['fi','Finlande'],['is','Islande'],['cz','Tchéquie'],['sk','Slovaquie'],['si','Slovénie'],['lt','Lituanie'],['lv','Lettonie'],['ee','Estonie'],
+      ['vn','Viêt Nam'],['th','Thaïlande'],['id','Indonésie'],['ph','Philippines'],['pk','Pakistan'],['ir','Iran'],['sa','Arabie saoudite'],['lb','Liban'],
+      ['jm','Jamaïque'],['cu','Cuba'],['ht','Haïti'],['nz','Nouvelle-Zélande'],['mg','Madagascar'],['cd','RD Congo'],['tg','Togo'],['bj','Bénin']
+    ]}
+  },
+
+  // La bombe : syllabes à placer dans un mot, ou catégories
+  bombe: {
+    syllabes: { label: 'Syllabes', items: ['OU','AN','ON','CH','TR','IN','ER','BR','OI','EAU','AR','PO','MA','LI','RE','TA','GR','EN','QU','IL','UR','PL','ET','CO','FR','ST','VI','RO','BL','SA'] },
+    categories: { label: 'Catégories', items: ['Un fruit','Un pays','Un animal','Une marque','Un prénom','Un métier','Un sport','Une couleur','Un légume','Une ville de France','Un film','Un chanteur ou une chanteuse','Un vêtement','Un objet de la cuisine','Un moyen de transport','Un dessert','Un super-héros','Une partie du corps','Un instrument de musique','Un dessin animé','Un footballeur','Une capitale','Un réseau social','Une boisson','Un mot en anglais','Un personnage Disney','Un jeu vidéo','Un fromage','Une émotion','Un outil'] }
+  },
+
   plus: {
     delire: { label: 'Délire', items: [
       'Qui est le plus drôle ?',
@@ -96,6 +163,42 @@ window.DATA = {
       'Qui est le plus mauvais perdant ?',
       'Qui est le plus susceptible de ne jamais rendre l\'argent prêté ?',
       'Qui se prend le plus de selfies ?'
+    ]},
+    humour: { label: 'Humour', items: [
+      'Qui raconte les pires blagues ?',
+      'Qui rit à ses propres blagues avant la fin ?',
+      'Qui ferait le meilleur humoriste sur scène ?',
+      'Qui a l\'imitation la plus réussie ?',
+      'Qui rit le plus fort ?',
+      'Qui est le plus susceptible de faire une blague au mauvais moment ?',
+      'Qui ferait le meilleur mème vivant ?',
+      'Qui a la tête la plus drôle sur les photos ?',
+      'Qui comprend les blagues avec trois secondes de retard ?',
+      'Qui a le meilleur sens de la répartie ?',
+      'Qui ferait rire une statue ?',
+      'Qui a le fou rire le plus incontrôlable ?',
+      'Qui fait les grimaces les plus réussies ?',
+      'Qui raconte le mieux les anecdotes ?',
+      'Qui envoie les meilleurs mèmes dans le groupe ?',
+      'Qui est le plus susceptible de rire pendant une dispute ?'
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      'Qui est le plus séducteur ?',
+      'Qui a le plus de succès en soirée ?',
+      'Qui est le plus susceptible d\'avoir un plan secret en ce moment ?',
+      'Qui embrasse le mieux, à ton avis ?',
+      'Qui est le plus susceptible d\'envoyer une photo osée ?',
+      'Qui a le plus d\'ex ?',
+      'Qui est le plus susceptible de flirter avec un inconnu ce soir ?',
+      'Qui a le plus de fantasmes inavouables ?',
+      'Qui est le plus susceptible de finir la soirée avec quelqu\'un ?',
+      'Qui a la tenue la plus sexy ce soir ?',
+      'Qui est le plus susceptible d\'avoir une appli de rencontre ouverte en ce moment ?',
+      'Qui dit les mots les plus coquins par message ?',
+      'Qui est le plus susceptible de tomber sous le charme d\'un collègue ?',
+      'Qui a le regard le plus charmeur ?',
+      'Qui garde le mieux ses secrets d\'alcôve ?',
+      'Qui est le plus susceptible d\'oser le premier pas ?'
     ]}
   },
 
@@ -141,6 +244,44 @@ window.DATA = {
       ['Vivre dans un jeu vidéo', 'Vivre dans un dessin animé'],
       ['Avoir un pigeon comme meilleur ami', 'Un rat qui sait parler'],
       ['Ne plus pouvoir dire non', 'Ne plus pouvoir dire oui']
+    ]},
+    amour: { label: 'Amour', items: [
+      ['Un premier rendez-vous au restaurant', 'Un pique-nique au coucher du soleil'],
+      ['Trouver l\'amour demain', 'Gagner un million demain'],
+      ['Un partenaire très drôle', 'Un partenaire très beau'],
+      ['Se marier en grand', 'Se marier en secret'],
+      ['Lire les messages de ton ex', 'Que ton ex lise les tiens'],
+      ['Une relation à distance', 'Habiter ensemble dès le premier mois'],
+      ['Un partenaire jaloux', 'Un partenaire indifférent'],
+      ['Recevoir des fleurs', 'Recevoir un long message'],
+      ['Tomber amoureux de ton meilleur ami', 'D\'un inconnu en voyage'],
+      ['Un grand amour qui finit', 'Une histoire tranquille qui dure'],
+      ['Que ton crush voie ta galerie photo', 'Ton historique de recherche'],
+      ['Dire « je t\'aime » en premier', 'Attendre qu\'on te le dise']
+    ]},
+    humour: { label: 'Humour', items: [
+      ['Rire à chaque fois que quelqu\'un dit ton prénom', 'Applaudir à chaque fois que tu entres dans une pièce'],
+      ['Avoir la voix d\'un dessin animé', 'La démarche d\'un pingouin'],
+      ['Que ton réveil soit une chèvre qui crie', 'Un prof qui fait l\'appel'],
+      ['Ne parler qu\'en rimes', 'Ne parler qu\'en questions'],
+      ['Avoir un fou rire à chaque réunion', 'Le hoquet à chaque rendez-vous'],
+      ['Que tous tes selfies soient pris en contre-plongée', 'Avec les yeux fermés'],
+      ['Être doublé par un commentateur sportif', 'Par une voix de GPS'],
+      ['Porter un costume de banane au travail', 'Un pyjama à un mariage'],
+      ['Que ton téléphone lise tes messages à voix haute', 'Que ton frigo te juge'],
+      ['Danser à chaque fois qu\'une musique passe', 'Chanter à chaque fois qu\'on te parle']
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      ['Un bisou au réveil', 'Un câlin avant de dormir'],
+      ['Embrasser quelqu\'un ici', 'Raconter ton pire baiser'],
+      ['Un partenaire très tactile', 'Un partenaire très romantique'],
+      ['Une nuit à l\'hôtel', 'Un week-end improvisé'],
+      ['Recevoir un message osé', 'En envoyer un'],
+      ['Que ton crush lise tes fantasmes', 'Que ta famille lise tes messages'],
+      ['Un slow langoureux', 'Un massage surprise'],
+      ['Draguer avec des phrases nulles', 'Te faire draguer avec des phrases nulles'],
+      ['Un rendez-vous en tenue sexy', 'Un rendez-vous en pyjama'],
+      ['Embrasser sous la pluie', 'Embrasser au sommet d\'une montagne']
     ]}
   },
 
@@ -186,6 +327,46 @@ window.DATA = {
       'Je n\'ai jamais mangé un kebab à 4 h du matin.',
       'Je n\'ai jamais organisé une fête sans que mes parents le sachent.',
       'Je n\'ai jamais fait semblant d\'aimer un cadeau.'
+    ]},
+    amour: { label: 'Amour', items: [
+      'Je n\'ai jamais eu de coup de foudre.',
+      'Je n\'ai jamais écrit de lettre d\'amour.',
+      'Je n\'ai jamais été en couple plus d\'un an.',
+      'Je n\'ai jamais dit « je t\'aime » sans le penser.',
+      'Je n\'ai jamais été amoureux de deux personnes en même temps.',
+      'Je n\'ai jamais rompu par message.',
+      'Je n\'ai jamais eu un crush sur un prof.',
+      'Je n\'ai jamais fait de rendez-vous via une appli.',
+      'Je n\'ai jamais pleuré pour une rupture.',
+      'Je n\'ai jamais été jaloux d\'un ami de mon partenaire.',
+      'Je n\'ai jamais oublié l\'anniversaire de mon partenaire.',
+      'Je ne me suis jamais remis avec un ex.'
+    ]},
+    humour: { label: 'Humour', items: [
+      'Je n\'ai jamais ri au mauvais moment.',
+      'Je n\'ai jamais fait une blague que personne n\'a comprise.',
+      'Je n\'ai jamais eu un fou rire en classe ou au travail.',
+      'Je n\'ai jamais raconté une blague en ratant la chute.',
+      'Je n\'ai jamais fait de canular téléphonique.',
+      'Je n\'ai jamais ri tellement fort que j\'ai pleuré.',
+      'Je n\'ai jamais fait semblant de comprendre une blague.',
+      'Je n\'ai jamais imité un prof ou un chef dans son dos.',
+      'Je n\'ai jamais fait de grimace sur une photo officielle.',
+      'Je n\'ai jamais envoyé un mème à ma famille.'
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      'Je n\'ai jamais embrassé quelqu\'un le premier soir.',
+      'Je n\'ai jamais envoyé de message osé.',
+      'Je n\'ai jamais dragué quelqu\'un de plus âgé.',
+      'Je n\'ai jamais eu de rendez-vous secret.',
+      'Je n\'ai jamais embrassé deux personnes dans la même soirée.',
+      'Je n\'ai jamais fait un strip-poker.',
+      'Je n\'ai jamais eu de crush sur quelqu\'un dans cette pièce.',
+      'Je n\'ai jamais fait un bisou dans un lieu public insolite.',
+      'Je n\'ai jamais menti sur mon nombre d\'ex.',
+      'Je n\'ai jamais eu de plan d\'un soir.',
+      'Je n\'ai jamais été surpris en train d\'embrasser quelqu\'un.',
+      'Je n\'ai jamais rêvé de quelqu\'un ici.'
     ]}
   },
 
@@ -203,7 +384,13 @@ window.DATA = {
       ['Quelle est la monnaie du Royaume-Uni ?', 'La livre sterling', 'L\'euro', 'Le dollar', 'Le franc'],
       ['Combien y a-t-il de jours dans une année bissextile ?', '366', '365', '364', '367'],
       ['Quel est le plus grand océan du monde ?', 'Pacifique', 'Atlantique', 'Indien', 'Arctique'],
-      ['Qui a écrit « Le Petit Prince » ?', 'Antoine de Saint-Exupéry', 'Jules Verne', 'Albert Camus', 'Marcel Pagnol']
+      ['Qui a écrit « Le Petit Prince » ?', 'Antoine de Saint-Exupéry', 'Jules Verne', 'Albert Camus', 'Marcel Pagnol'],
+      ['Combien de minutes y a-t-il dans une heure et demie ?', '90', '80', '100', '120'],
+      ['Quel est l\'animal national de l\'Australie ?', 'Le kangourou', 'Le koala', 'L\'émeu', 'Le wombat'],
+      ['De quelle couleur est le cheval blanc d\'Henri IV ?', 'Blanc', 'Noir', 'Gris', 'Marron'],
+      ['Quel métal est liquide à température ambiante ?', 'Le mercure', 'Le plomb', 'L\'étain', 'Le zinc'],
+      ['Qui a peint « Les Tournesols » ?', 'Vincent van Gogh', 'Claude Monet', 'Pablo Picasso', 'Paul Cézanne'],
+      ['Combien de pattes a une araignée ?', '8', '6', '10', '12']
     ]},
     geo: { label: 'Géographie', items: [
       ['Quelle est la capitale de l\'Australie ?', 'Canberra', 'Sydney', 'Melbourne', 'Perth'],
@@ -217,7 +404,13 @@ window.DATA = {
       ['Quel pays a la forme d\'une botte ?', 'L\'Italie', 'L\'Espagne', 'La Grèce', 'Le Portugal'],
       ['Quel est le plus grand désert chaud du monde ?', 'Le Sahara', 'Le Gobi', 'Le Kalahari', 'L\'Atacama'],
       ['Quelle est la capitale de la Belgique ?', 'Bruxelles', 'Anvers', 'Liège', 'Bruges'],
-      ['Quel pays est le plus peuplé du monde ?', 'L\'Inde', 'La Chine', 'Les États-Unis', 'L\'Indonésie']
+      ['Quel pays est le plus peuplé du monde ?', 'L\'Inde', 'La Chine', 'Les États-Unis', 'L\'Indonésie'],
+      ['Quelle est la capitale de l\'Espagne ?', 'Madrid', 'Barcelone', 'Séville', 'Valence'],
+      ['Quel fleuve traverse Paris ?', 'La Seine', 'La Loire', 'La Marne', 'Le Rhône'],
+      ['Dans quel pays se trouvent les pyramides de Gizeh ?', 'L\'Égypte', 'Le Mexique', 'Le Soudan', 'La Jordanie'],
+      ['Quelle est la capitale du Portugal ?', 'Lisbonne', 'Porto', 'Faro', 'Braga'],
+      ['Sur quel continent se trouve le Kenya ?', 'L\'Afrique', 'L\'Asie', 'L\'Amérique du Sud', 'L\'Océanie'],
+      ['Quelle est la capitale de l\'Algérie ?', 'Alger', 'Oran', 'Constantine', 'Annaba']
     ]},
     cinema: { label: 'Ciné & séries', items: [
       ['Quel sorcier a une cicatrice en forme d\'éclair ?', 'Harry Potter', 'Gandalf', 'Merlin', 'Drago Malefoy'],
@@ -231,7 +424,13 @@ window.DATA = {
       ['Comment s\'appelle la ville de « Stranger Things » ?', 'Hawkins', 'Springfield', 'Riverdale', 'Derry'],
       ['Qui incarne Jack Sparrow ?', 'Johnny Depp', 'Orlando Bloom', 'Brad Pitt', 'Leonardo DiCaprio'],
       ['Comment s\'appelle le bonhomme de neige de « La Reine des neiges » ?', 'Olaf', 'Sven', 'Kristoff', 'Hans'],
-      ['Dans « Shrek », quel animal est le meilleur ami de Shrek ?', 'Un âne', 'Un chat', 'Un dragon', 'Un cheval']
+      ['Dans « Shrek », quel animal est le meilleur ami de Shrek ?', 'Un âne', 'Un chat', 'Un dragon', 'Un cheval'],
+      ['Comment s\'appelle le poisson bleu qui aide à retrouver Nemo ?', 'Dory', 'Marin', 'Bruce', 'Crush'],
+      ['Quel super-héros vit à Gotham City ?', 'Batman', 'Superman', 'Spider-Man', 'Iron Man'],
+      ['Dans quelle série trouve-t-on le Professeur et Berlin ?', 'La Casa de Papel', 'Elite', 'Narcos', 'Lupin'],
+      ['Qui joue Assane Diop dans la série « Lupin » ?', 'Omar Sy', 'Vincent Cassel', 'Jean Dujardin', 'Gad Elmaleh'],
+      ['Comment s\'appelle le cow-boy de « Toy Story » ?', 'Woody', 'Buzz', 'Rex', 'Jessie'],
+      ['Dans « Harry Potter », quelle maison choisit Harry ?', 'Gryffondor', 'Serpentard', 'Poufsouffle', 'Serdaigle']
     ]},
     sport: { label: 'Sport', items: [
       ['Combien de joueurs par équipe sur un terrain de foot ?', '11', '10', '12', '9'],
@@ -245,7 +444,13 @@ window.DATA = {
       ['Quel sport pratique Teddy Riner ?', 'Le judo', 'La boxe', 'La lutte', 'Le karaté'],
       ['Dans quel sport parle-t-on d\'essai et de mêlée ?', 'Le rugby', 'Le handball', 'Le football américain', 'Le water-polo'],
       ['Tous les combien d\'années ont lieu les JO d\'été ?', '4 ans', '2 ans', '3 ans', '5 ans'],
-      ['Combien de trous compte un parcours de golf classique ?', '18', '9', '12', '21']
+      ['Combien de trous compte un parcours de golf classique ?', '18', '9', '12', '21'],
+      ['Quel joueur portugais est surnommé CR7 ?', 'Cristiano Ronaldo', 'Luís Figo', 'Nani', 'Bernardo Silva'],
+      ['Combien de points vaut un essai au rugby ?', '5', '3', '7', '4'],
+      ['Dans quel sport s\'illustre Léon Marchand ?', 'La natation', 'L\'athlétisme', 'Le cyclisme', 'L\'escrime'],
+      ['Combien de joueurs compte une équipe de volley sur le terrain ?', '6', '5', '7', '11'],
+      ['Quelle course cycliste se termine traditionnellement sur les Champs-Élysées ?', 'Le Tour de France', 'Paris-Roubaix', 'Le Giro', 'La Vuelta'],
+      ['De quel pays vient le sumo ?', 'Le Japon', 'La Chine', 'La Corée', 'La Mongolie']
     ]},
     sciences: { label: 'Sciences', items: [
       ['Quelle est la planète la plus proche du Soleil ?', 'Mercure', 'Vénus', 'Mars', 'La Terre'],
@@ -259,7 +464,13 @@ window.DATA = {
       ['Quelle est la plus grande planète du système solaire ?', 'Jupiter', 'Saturne', 'Neptune', 'Uranus'],
       ['À quelle température l\'eau bout-elle au niveau de la mer ?', '100 °C', '90 °C', '120 °C', '80 °C'],
       ['Quel est le plus grand animal du monde ?', 'La baleine bleue', 'L\'éléphant', 'Le requin-baleine', 'La girafe'],
-      ['Quelle est la vitesse de la lumière (environ) ?', '300 000 km/s', '30 000 km/s', '3 000 km/s', '3 millions de km/s']
+      ['Quelle est la vitesse de la lumière (environ) ?', '300 000 km/s', '30 000 km/s', '3 000 km/s', '3 millions de km/s'],
+      ['Quel organe pompe le sang dans le corps ?', 'Le cœur', 'Le foie', 'Les reins', 'Les poumons'],
+      ['Quelle planète est surnommée la planète rouge ?', 'Mars', 'Vénus', 'Jupiter', 'Mercure'],
+      ['Quel est le symbole chimique du fer ?', 'Fe', 'Fr', 'Ir', 'F'],
+      ['Combien de dents a un adulte (dents de sagesse comprises) ?', '32', '28', '30', '36'],
+      ['Quel est l\'état de l\'eau en dessous de 0 °C ?', 'Solide', 'Liquide', 'Gazeux', 'Plasma'],
+      ['Quel savant a découvert la pénicilline ?', 'Alexander Fleming', 'Louis Pasteur', 'Marie Curie', 'Robert Koch']
     ]}
   },
 
@@ -406,6 +617,29 @@ window.DATA = {
       'Quelle est ta pire honte en amour ?',
       'Quel est ton plus gros secret que personne ici ne connaît ?',
       'Avec qui dans cette pièce partirais-tu sur une île déserte ?'
+    ]},
+    coquin: { label: 'Coquin (+18)', a: [
+      'Fais un bisou sur la joue de la personne de ton choix.',
+      'Fais ta meilleure danse sensuelle pendant 20 secondes.',
+      'Murmure un compliment à l\'oreille du joueur à ta gauche.',
+      'Mime ta technique de drague.',
+      'Fais un massage des épaules de 30 secondes à quelqu\'un.',
+      'Lis à voix haute le dernier message un peu osé que tu as envoyé (ou invente-le).',
+      'Fais une déclaration enflammée à la personne en face de toi.',
+      'Prends la pose la plus sexy possible pour une photo.',
+      'Assieds-toi sur les genoux de quelqu\'un jusqu\'à ton prochain tour.',
+      'Décris ton rendez-vous idéal en 3 mots, les yeux dans les yeux avec un joueur.'
+    ], v: [
+      'Qui ici trouves-tu le plus attirant ?',
+      'Quel est ton plus gros fantasme avouable ?',
+      'Où as-tu vécu ton baiser le plus insolite ?',
+      'As-tu déjà eu un coup d\'un soir ?',
+      'Quelle est la chose la plus osée que tu aies faite ?',
+      'Quel est ton type physique ?',
+      'As-tu déjà envoyé une photo osée ?',
+      'Quelle partie du corps trouves-tu la plus séduisante ?',
+      'Raconte ton premier baiser.',
+      'Avec qui ici irais-tu à un rendez-vous ?'
     ]}
   }
 };

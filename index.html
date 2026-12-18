@@ -24,7 +24,7 @@ h2{font-size:22px;margin:0 0 10px;line-height:1.1}
 h2 small,h3 small{font-family:Nunito;font-size:15px;color:var(--muted);margin-left:4px}
 h3{font-size:18px;margin:16px 0 8px}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:3px solid var(--line)}
-header b{font-size:clamp(19px,5.4vw,24px);line-height:1;flex:1;white-space:nowrap}
+header b{font-size:clamp(17px,5vw,24px);line-height:1.1;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #admin{min-height:38px;padding:2px 10px;font-size:15px}
 @media(max-width:400px){header{gap:6px;padding:10px 10px}#roomchip{gap:6px}#roomchip span{letter-spacing:1px;padding:6px 7px}#roomchip .btn{padding:2px 9px}}
 #roomchip{display:flex;align-items:center;gap:8px}
@@ -192,6 +192,39 @@ legend{font-weight:800;padding:0 6px}
 .rx b{font-size:clamp(34px,10vw,52px);line-height:1}
 .rx small{font:700 16px Nunito,sans-serif}
 .rx.wait{background:#c81e1e}.rx.go{background:var(--ok)}.rx.done{background:var(--blue)}.rx.bad{background:#555}
+.flagc{display:grid;justify-items:center;gap:10px}
+.flag{width:min(100%,300px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:3px solid var(--bg);background:#fff}
+.prixc .shop{margin:10px 0 0;font-size:19px}
+.prixc .shop b{text-decoration:underline}
+.small{font-size:14px}
+.card.big{font-size:20px;font-weight:800}
+.roles p{margin:6px 0;font-size:18px}
+.forehead{background:var(--ink);color:var(--bg);border-radius:24px;border:4px solid var(--line);min-height:70vh;display:grid;place-content:center;gap:16px;padding:20px;text-align:center}
+.fw{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(46px,15vw,120px);line-height:1;word-break:break-word}
+.forehead small{font-weight:800;font-size:18px}
+.wd{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:700;background:var(--paper)}
+.wd.ok{background:var(--ok);color:#fff}
+.side.ok,.btn.ok{background:var(--ok)}
+.duel:has(.side.ok){grid-template-columns:1fr 1fr}
+.bombc{display:grid;justify-items:center;gap:4px}
+.bombc.mine{background:#c81e1e;color:#fff}
+.bombc.mine .muted{color:#fff}
+.bomb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#555 0 12%,#1b1406 40%);border:4px solid var(--line);position:relative;margin:6px 0 10px;animation:shake .5s infinite}
+.bomb span{position:absolute;right:6px;top:-18px;width:8px;height:26px;background:#a16207;border-radius:4px;transform:rotate(30deg)}
+.bomb span::after{content:"";position:absolute;top:-10px;left:-6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff 0 20%,#ffc93c 30%,#ff4a1c 60%,transparent 70%);animation:spark .25s infinite alternate}
+@keyframes shake{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes spark{to{transform:scale(1.3)}}
+.bombp{font-size:clamp(44px,13vw,72px)}
+.boom{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(64px,20vw,120px);text-align:center;color:var(--red);line-height:1;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.devh{margin-top:22px}
+#devlist{display:grid;gap:8px}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--paper)}
+.dev small{display:block;color:var(--muted)}
+.dev.banned{border-color:#c81e1e}
+.devb{display:flex;gap:6px}
+.tag{font-style:normal;font-size:12px;background:var(--ink);color:var(--bg);border-radius:99px;padding:1px 7px}
+.tag.red{background:#c81e1e;color:#fff}
 footer{text-align:center;font-size:13px;color:var(--ink);opacity:.7;padding:0 16px 24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -232,6 +265,73 @@ safe-buffer/index.js:
 <script>
 // Banques de questions. Ajoute ou modifie librement les phrases ici.
 window.DATA = {
+  // Le mot sur le front : listes de mots par thème
+  front: {
+    animaux: { label: 'Animaux', items: ['Girafe','Pingouin','Kangourou','Crocodile','Éléphant','Hérisson','Pieuvre','Flamant rose','Paresseux','Chauve-souris','Panda','Escargot','Zèbre','Requin','Perroquet','Chameau','Koala','Dauphin','Tortue','Lapin','Gorille','Hibou','Méduse','Renard','Cochon','Écureuil','Loup','Abeille','Lion','Canard'] },
+    objets: { label: 'Objets', items: ['Parapluie','Brosse à dents','Télécommande','Aspirateur','Cadenas','Trampoline','Grille-pain','Sèche-cheveux','Boussole','Échelle','Ventilateur','Lunettes de soleil','Casque audio','Chaussette','Bougie','Valise','Tire-bouchon','Micro-ondes','Ballon','Ciseaux','Montre','Oreiller','Clé','Miroir','Trottinette','Appareil photo','Poêle','Guitare','Raquette','Coussin'] },
+    metiers: { label: 'Métiers', items: ['Pompier','Dentiste','Boulanger','Astronaute','Policier','Chirurgien','Plombier','Professeur','Pilote','Coiffeur','Magicien','Journaliste','Facteur','Infirmier','Avocat','Cuisinier','Vétérinaire','Chauffeur de taxi','Clown','Footballeur','Jardinier','Électricien','Photographe','Serveur','Maçon','Pharmacien','Archéologue','DJ','Mannequin','Détective'] },
+    celebrites: { label: 'Célébrités', items: ['Kylian Mbappé','Zinédine Zidane','Beyoncé','Michael Jackson','Napoléon','Albert Einstein','Omar Sy','Céline Dion','Elon Musk','Lionel Messi','Cristiano Ronaldo','Taylor Swift','Jul','Aya Nakamura','Shakira','Barack Obama','Charlie Chaplin','Rihanna','Johnny Hallyday','Squeezie','Teddy Riner','Louis XIV','Marilyn Monroe','Jean Dujardin','Mozart','Picasso','Léonard de Vinci','Kev Adams','Angèle','Stromae'] },
+    films: { label: 'Films & séries', items: ['Titanic','Harry Potter','Le Roi Lion','Star Wars','La Reine des neiges','Avatar','Spider-Man','Shrek','Intouchables','Astérix','Toy Story','Jurassic Park','Matrix','Batman','La Casa de Papel','Stranger Things','Friends','Squid Game','Bienvenue chez les Ch\'tis','Le Seigneur des anneaux','Pirates des Caraïbes','Les Minions','Fast and Furious','Mission impossible','Kaamelott','Game of Thrones','Les Simpson','Aladdin','Mulan','Ratatouille'] },
+    nourriture: { label: 'Nourriture', items: ['Pizza','Croissant','Sushi','Raclette','Crêpe','Hamburger','Tacos','Couscous','Fondue','Spaghetti','Macaron','Kebab','Frites','Baguette','Fraise','Pastèque','Chocolat chaud','Barbe à papa','Omelette','Ratatouille','Glace à la vanille','Popcorn','Croque-monsieur','Paella','Tiramisu','Brioche','Camembert','Avocat','Banane','Hot-dog'] },
+    actions: { label: 'À mimer', items: ['Faire du ski','Se brosser les dents','Conduire une moto','Faire la vaisselle','Danser le moonwalk','Jouer de la batterie','Pêcher','Faire du yoga','Changer une couche','Monter à cheval','Plonger','Jongler','Repasser','Faire un selfie','Boxer','Tricoter','Surfer','Faire un gâteau','Prendre l\'avion','Escalader','Se maquiller','Faire du karaoké','Nager le papillon','Tondre la pelouse','Faire du vélo','Faire les courses','Jouer au bowling','Se raser','Promener un chien','Ouvrir un cadeau'] },
+    coquin: { label: 'Coquin (+18)', items: ['Rendez-vous galant','Bisou','Lune de miel','Clin d\'œil','Slow','Lingerie','Love story','Coup de foudre','Massage','Jarretière','Rouge à lèvres','Saint-Valentin','Drague','Câlin','Appli de rencontre','Suçon','Mariage','Parfum','Strip-tease','Flirt','Bain moussant','Nuit d\'hôtel','Pétales de rose','Champagne','Dîner aux chandelles'] }
+  },
+
+  // Le juste prix : [produit, enseigne, prix en euros]. Prix indicatifs, à ajuster au besoin.
+  prix: {
+    tout: { label: 'Tout', items: [
+      ['Un Big Mac (sandwich seul)', 'McDonald\'s', 5.9],
+      ['Un menu Best Of Big Mac', 'McDonald\'s', 10.5],
+      ['Une baguette tradition', 'une boulangerie de quartier', 1.3],
+      ['Un croissant au beurre', 'une boulangerie de quartier', 1.25],
+      ['Un ticket de métro à l\'unité', 'la RATP (Paris)', 2.5],
+      ['Un pass Navigo mensuel', 'Île-de-France Mobilités', 88.8],
+      ['Un iPhone 16 (128 Go) à sa sortie', 'l\'Apple Store', 969],
+      ['Des AirPods Pro 2', 'l\'Apple Store', 279],
+      ['Un MacBook Air 13 pouces (M4) à sa sortie', 'l\'Apple Store', 1199],
+      ['Une Nintendo Switch 2 à sa sortie', 'la Fnac', 469.99],
+      ['Une PlayStation 5 avec lecteur', 'la Fnac', 549.99],
+      ['Le jeu EA Sports FC (édition standard) sur PS5', 'la Fnac', 79.99],
+      ['Des Nike Air Force 1 \'07 blanches', 'Nike', 119.99],
+      ['Un abonnement Netflix Standard (sans pub), par mois', 'Netflix', 14.99],
+      ['Un sandwich kebab-frites', 'un snack', 9],
+      ['Un expresso au comptoir', 'un café parisien', 2],
+      ['Un pot de Nutella de 1 kg', 'un supermarché', 7.5],
+      ['Un pack de 6 bouteilles de Coca-Cola 1,5 L', 'un supermarché', 10],
+      ['Une place de cinéma plein tarif', 'un cinéma Pathé à Paris', 15],
+      ['Un sèche-cheveux Dyson Supersonic', 'Dyson', 449],
+      ['Une Tesla Model 3 Propulsion neuve', 'Tesla', 39990],
+      ['Un timbre lettre verte', 'La Poste', 1.39],
+      ['Un forfait de 20 heures de conduite', 'une auto-école (moyenne France)', 1800],
+      ['Un pot de glace Ben & Jerry\'s 465 ml', 'un supermarché', 7.5],
+      ['Une gourde Stanley Quencher 1,18 L', 'Stanley', 50]
+    ]}
+  },
+
+  // Les drapeaux : [code du pays, nom]
+  drapeaux: {
+    facile: { label: 'Facile', items: [
+      ['fr','France'],['de','Allemagne'],['it','Italie'],['es','Espagne'],['gb','Royaume-Uni'],['us','États-Unis'],['ca','Canada'],['br','Brésil'],
+      ['jp','Japon'],['cn','Chine'],['ma','Maroc'],['dz','Algérie'],['tn','Tunisie'],['pt','Portugal'],['be','Belgique'],['ch','Suisse'],
+      ['mx','Mexique'],['ar','Argentine'],['sn','Sénégal'],['tr','Turquie'],['gr','Grèce'],['in','Inde'],['kr','Corée du Sud'],['au','Australie'],
+      ['nl','Pays-Bas'],['se','Suède'],['ie','Irlande'],['ru','Russie'],['eg','Égypte'],['ci','Côte d\'Ivoire']
+    ]},
+    difficile: { label: 'Difficile', items: [
+      ['ro','Roumanie'],['td','Tchad'],['co','Colombie'],['ec','Équateur'],['ve','Venezuela'],['pe','Pérou'],['cl','Chili'],['uy','Uruguay'],
+      ['ml','Mali'],['gn','Guinée'],['cm','Cameroun'],['gh','Ghana'],['ng','Nigeria'],['ke','Kenya'],['et','Éthiopie'],['za','Afrique du Sud'],
+      ['pl','Pologne'],['ua','Ukraine'],['at','Autriche'],['hu','Hongrie'],['hr','Croatie'],['rs','Serbie'],['dk','Danemark'],['no','Norvège'],
+      ['fi','Finlande'],['is','Islande'],['cz','Tchéquie'],['sk','Slovaquie'],['si','Slovénie'],['lt','Lituanie'],['lv','Lettonie'],['ee','Estonie'],
+      ['vn','Viêt Nam'],['th','Thaïlande'],['id','Indonésie'],['ph','Philippines'],['pk','Pakistan'],['ir','Iran'],['sa','Arabie saoudite'],['lb','Liban'],
+      ['jm','Jamaïque'],['cu','Cuba'],['ht','Haïti'],['nz','Nouvelle-Zélande'],['mg','Madagascar'],['cd','RD Congo'],['tg','Togo'],['bj','Bénin']
+    ]}
+  },
+
+  // La bombe : syllabes à placer dans un mot, ou catégories
+  bombe: {
+    syllabes: { label: 'Syllabes', items: ['OU','AN','ON','CH','TR','IN','ER','BR','OI','EAU','AR','PO','MA','LI','RE','TA','GR','EN','QU','IL','UR','PL','ET','CO','FR','ST','VI','RO','BL','SA'] },
+    categories: { label: 'Catégories', items: ['Un fruit','Un pays','Un animal','Une marque','Un prénom','Un métier','Un sport','Une couleur','Un légume','Une ville de France','Un film','Un chanteur ou une chanteuse','Un vêtement','Un objet de la cuisine','Un moyen de transport','Un dessert','Un super-héros','Une partie du corps','Un instrument de musique','Un dessin animé','Un footballeur','Une capitale','Un réseau social','Une boisson','Un mot en anglais','Un personnage Disney','Un jeu vidéo','Un fromage','Une émotion','Un outil'] }
+  },
+
   plus: {
     delire: { label: 'Délire', items: [
       'Qui est le plus drôle ?',
@@ -328,6 +428,42 @@ window.DATA = {
       'Qui est le plus mauvais perdant ?',
       'Qui est le plus susceptible de ne jamais rendre l\'argent prêté ?',
       'Qui se prend le plus de selfies ?'
+    ]},
+    humour: { label: 'Humour', items: [
+      'Qui raconte les pires blagues ?',
+      'Qui rit à ses propres blagues avant la fin ?',
+      'Qui ferait le meilleur humoriste sur scène ?',
+      'Qui a l\'imitation la plus réussie ?',
+      'Qui rit le plus fort ?',
+      'Qui est le plus susceptible de faire une blague au mauvais moment ?',
+      'Qui ferait le meilleur mème vivant ?',
+      'Qui a la tête la plus drôle sur les photos ?',
+      'Qui comprend les blagues avec trois secondes de retard ?',
+      'Qui a le meilleur sens de la répartie ?',
+      'Qui ferait rire une statue ?',
+      'Qui a le fou rire le plus incontrôlable ?',
+      'Qui fait les grimaces les plus réussies ?',
+      'Qui raconte le mieux les anecdotes ?',
+      'Qui envoie les meilleurs mèmes dans le groupe ?',
+      'Qui est le plus susceptible de rire pendant une dispute ?'
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      'Qui est le plus séducteur ?',
+      'Qui a le plus de succès en soirée ?',
+      'Qui est le plus susceptible d\'avoir un plan secret en ce moment ?',
+      'Qui embrasse le mieux, à ton avis ?',
+      'Qui est le plus susceptible d\'envoyer une photo osée ?',
+      'Qui a le plus d\'ex ?',
+      'Qui est le plus susceptible de flirter avec un inconnu ce soir ?',
+      'Qui a le plus de fantasmes inavouables ?',
+      'Qui est le plus susceptible de finir la soirée avec quelqu\'un ?',
+      'Qui a la tenue la plus sexy ce soir ?',
+      'Qui est le plus susceptible d\'avoir une appli de rencontre ouverte en ce moment ?',
+      'Qui dit les mots les plus coquins par message ?',
+      'Qui est le plus susceptible de tomber sous le charme d\'un collègue ?',
+      'Qui a le regard le plus charmeur ?',
+      'Qui garde le mieux ses secrets d\'alcôve ?',
+      'Qui est le plus susceptible d\'oser le premier pas ?'
     ]}
   },
 
@@ -373,6 +509,44 @@ window.DATA = {
       ['Vivre dans un jeu vidéo', 'Vivre dans un dessin animé'],
       ['Avoir un pigeon comme meilleur ami', 'Un rat qui sait parler'],
       ['Ne plus pouvoir dire non', 'Ne plus pouvoir dire oui']
+    ]},
+    amour: { label: 'Amour', items: [
+      ['Un premier rendez-vous au restaurant', 'Un pique-nique au coucher du soleil'],
+      ['Trouver l\'amour demain', 'Gagner un million demain'],
+      ['Un partenaire très drôle', 'Un partenaire très beau'],
+      ['Se marier en grand', 'Se marier en secret'],
+      ['Lire les messages de ton ex', 'Que ton ex lise les tiens'],
+      ['Une relation à distance', 'Habiter ensemble dès le premier mois'],
+      ['Un partenaire jaloux', 'Un partenaire indifférent'],
+      ['Recevoir des fleurs', 'Recevoir un long message'],
+      ['Tomber amoureux de ton meilleur ami', 'D\'un inconnu en voyage'],
+      ['Un grand amour qui finit', 'Une histoire tranquille qui dure'],
+      ['Que ton crush voie ta galerie photo', 'Ton historique de recherche'],
+      ['Dire « je t\'aime » en premier', 'Attendre qu\'on te le dise']
+    ]},
+    humour: { label: 'Humour', items: [
+      ['Rire à chaque fois que quelqu\'un dit ton prénom', 'Applaudir à chaque fois que tu entres dans une pièce'],
+      ['Avoir la voix d\'un dessin animé', 'La démarche d\'un pingouin'],
+      ['Que ton réveil soit une chèvre qui crie', 'Un prof qui fait l\'appel'],
+      ['Ne parler qu\'en rimes', 'Ne parler qu\'en questions'],
+      ['Avoir un fou rire à chaque réunion', 'Le hoquet à chaque rendez-vous'],
+      ['Que tous tes selfies soient pris en contre-plongée', 'Avec les yeux fermés'],
+      ['Être doublé par un commentateur sportif', 'Par une voix de GPS'],
+      ['Porter un costume de banane au travail', 'Un pyjama à un mariage'],
+      ['Que ton téléphone lise tes messages à voix haute', 'Que ton frigo te juge'],
+      ['Danser à chaque fois qu\'une musique passe', 'Chanter à chaque fois qu\'on te parle']
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      ['Un bisou au réveil', 'Un câlin avant de dormir'],
+      ['Embrasser quelqu\'un ici', 'Raconter ton pire baiser'],
+      ['Un partenaire très tactile', 'Un partenaire très romantique'],
+      ['Une nuit à l\'hôtel', 'Un week-end improvisé'],
+      ['Recevoir un message osé', 'En envoyer un'],
+      ['Que ton crush lise tes fantasmes', 'Que ta famille lise tes messages'],
+      ['Un slow langoureux', 'Un massage surprise'],
+      ['Draguer avec des phrases nulles', 'Te faire draguer avec des phrases nulles'],
+      ['Un rendez-vous en tenue sexy', 'Un rendez-vous en pyjama'],
+      ['Embrasser sous la pluie', 'Embrasser au sommet d\'une montagne']
     ]}
   },
 
@@ -418,6 +592,46 @@ window.DATA = {
       'Je n\'ai jamais mangé un kebab à 4 h du matin.',
       'Je n\'ai jamais organisé une fête sans que mes parents le sachent.',
       'Je n\'ai jamais fait semblant d\'aimer un cadeau.'
+    ]},
+    amour: { label: 'Amour', items: [
+      'Je n\'ai jamais eu de coup de foudre.',
+      'Je n\'ai jamais écrit de lettre d\'amour.',
+      'Je n\'ai jamais été en couple plus d\'un an.',
+      'Je n\'ai jamais dit « je t\'aime » sans le penser.',
+      'Je n\'ai jamais été amoureux de deux personnes en même temps.',
+      'Je n\'ai jamais rompu par message.',
+      'Je n\'ai jamais eu un crush sur un prof.',
+      'Je n\'ai jamais fait de rendez-vous via une appli.',
+      'Je n\'ai jamais pleuré pour une rupture.',
+      'Je n\'ai jamais été jaloux d\'un ami de mon partenaire.',
+      'Je n\'ai jamais oublié l\'anniversaire de mon partenaire.',
+      'Je ne me suis jamais remis avec un ex.'
+    ]},
+    humour: { label: 'Humour', items: [
+      'Je n\'ai jamais ri au mauvais moment.',
+      'Je n\'ai jamais fait une blague que personne n\'a comprise.',
+      'Je n\'ai jamais eu un fou rire en classe ou au travail.',
+      'Je n\'ai jamais raconté une blague en ratant la chute.',
+      'Je n\'ai jamais fait de canular téléphonique.',
+      'Je n\'ai jamais ri tellement fort que j\'ai pleuré.',
+      'Je n\'ai jamais fait semblant de comprendre une blague.',
+      'Je n\'ai jamais imité un prof ou un chef dans son dos.',
+      'Je n\'ai jamais fait de grimace sur une photo officielle.',
+      'Je n\'ai jamais envoyé un mème à ma famille.'
+    ]},
+    coquin: { label: 'Coquin (+18)', items: [
+      'Je n\'ai jamais embrassé quelqu\'un le premier soir.',
+      'Je n\'ai jamais envoyé de message osé.',
+      'Je n\'ai jamais dragué quelqu\'un de plus âgé.',
+      'Je n\'ai jamais eu de rendez-vous secret.',
+      'Je n\'ai jamais embrassé deux personnes dans la même soirée.',
+      'Je n\'ai jamais fait un strip-poker.',
+      'Je n\'ai jamais eu de crush sur quelqu\'un dans cette pièce.',
+      'Je n\'ai jamais fait un bisou dans un lieu public insolite.',
+      'Je n\'ai jamais menti sur mon nombre d\'ex.',
+      'Je n\'ai jamais eu de plan d\'un soir.',
+      'Je n\'ai jamais été surpris en train d\'embrasser quelqu\'un.',
+      'Je n\'ai jamais rêvé de quelqu\'un ici.'
     ]}
   },
 
@@ -435,7 +649,13 @@ window.DATA = {
       ['Quelle est la monnaie du Royaume-Uni ?', 'La livre sterling', 'L\'euro', 'Le dollar', 'Le franc'],
       ['Combien y a-t-il de jours dans une année bissextile ?', '366', '365', '364', '367'],
       ['Quel est le plus grand océan du monde ?', 'Pacifique', 'Atlantique', 'Indien', 'Arctique'],
-      ['Qui a écrit « Le Petit Prince » ?', 'Antoine de Saint-Exupéry', 'Jules Verne', 'Albert Camus', 'Marcel Pagnol']
+      ['Qui a écrit « Le Petit Prince » ?', 'Antoine de Saint-Exupéry', 'Jules Verne', 'Albert Camus', 'Marcel Pagnol'],
+      ['Combien de minutes y a-t-il dans une heure et demie ?', '90', '80', '100', '120'],
+      ['Quel est l\'animal national de l\'Australie ?', 'Le kangourou', 'Le koala', 'L\'émeu', 'Le wombat'],
+      ['De quelle couleur est le cheval blanc d\'Henri IV ?', 'Blanc', 'Noir', 'Gris', 'Marron'],
+      ['Quel métal est liquide à température ambiante ?', 'Le mercure', 'Le plomb', 'L\'étain', 'Le zinc'],
+      ['Qui a peint « Les Tournesols » ?', 'Vincent van Gogh', 'Claude Monet', 'Pablo Picasso', 'Paul Cézanne'],
+      ['Combien de pattes a une araignée ?', '8', '6', '10', '12']
     ]},
     geo: { label: 'Géographie', items: [
       ['Quelle est la capitale de l\'Australie ?', 'Canberra', 'Sydney', 'Melbourne', 'Perth'],
@@ -449,7 +669,13 @@ window.DATA = {
       ['Quel pays a la forme d\'une botte ?', 'L\'Italie', 'L\'Espagne', 'La Grèce', 'Le Portugal'],
       ['Quel est le plus grand désert chaud du monde ?', 'Le Sahara', 'Le Gobi', 'Le Kalahari', 'L\'Atacama'],
       ['Quelle est la capitale de la Belgique ?', 'Bruxelles', 'Anvers', 'Liège', 'Bruges'],
-      ['Quel pays est le plus peuplé du monde ?', 'L\'Inde', 'La Chine', 'Les États-Unis', 'L\'Indonésie']
+      ['Quel pays est le plus peuplé du monde ?', 'L\'Inde', 'La Chine', 'Les États-Unis', 'L\'Indonésie'],
+      ['Quelle est la capitale de l\'Espagne ?', 'Madrid', 'Barcelone', 'Séville', 'Valence'],
+      ['Quel fleuve traverse Paris ?', 'La Seine', 'La Loire', 'La Marne', 'Le Rhône'],
+      ['Dans quel pays se trouvent les pyramides de Gizeh ?', 'L\'Égypte', 'Le Mexique', 'Le Soudan', 'La Jordanie'],
+      ['Quelle est la capitale du Portugal ?', 'Lisbonne', 'Porto', 'Faro', 'Braga'],
+      ['Sur quel continent se trouve le Kenya ?', 'L\'Afrique', 'L\'Asie', 'L\'Amérique du Sud', 'L\'Océanie'],
+      ['Quelle est la capitale de l\'Algérie ?', 'Alger', 'Oran', 'Constantine', 'Annaba']
     ]},
     cinema: { label: 'Ciné & séries', items: [
       ['Quel sorcier a une cicatrice en forme d\'éclair ?', 'Harry Potter', 'Gandalf', 'Merlin', 'Drago Malefoy'],
@@ -463,7 +689,13 @@ window.DATA = {
       ['Comment s\'appelle la ville de « Stranger Things » ?', 'Hawkins', 'Springfield', 'Riverdale', 'Derry'],
       ['Qui incarne Jack Sparrow ?', 'Johnny Depp', 'Orlando Bloom', 'Brad Pitt', 'Leonardo DiCaprio'],
       ['Comment s\'appelle le bonhomme de neige de « La Reine des neiges » ?', 'Olaf', 'Sven', 'Kristoff', 'Hans'],
-      ['Dans « Shrek », quel animal est le meilleur ami de Shrek ?', 'Un âne', 'Un chat', 'Un dragon', 'Un cheval']
+      ['Dans « Shrek », quel animal est le meilleur ami de Shrek ?', 'Un âne', 'Un chat', 'Un dragon', 'Un cheval'],
+      ['Comment s\'appelle le poisson bleu qui aide à retrouver Nemo ?', 'Dory', 'Marin', 'Bruce', 'Crush'],
+      ['Quel super-héros vit à Gotham City ?', 'Batman', 'Superman', 'Spider-Man', 'Iron Man'],
+      ['Dans quelle série trouve-t-on le Professeur et Berlin ?', 'La Casa de Papel', 'Elite', 'Narcos', 'Lupin'],
+      ['Qui joue Assane Diop dans la série « Lupin » ?', 'Omar Sy', 'Vincent Cassel', 'Jean Dujardin', 'Gad Elmaleh'],
+      ['Comment s\'appelle le cow-boy de « Toy Story » ?', 'Woody', 'Buzz', 'Rex', 'Jessie'],
+      ['Dans « Harry Potter », quelle maison choisit Harry ?', 'Gryffondor', 'Serpentard', 'Poufsouffle', 'Serdaigle']
     ]},
     sport: { label: 'Sport', items: [
       ['Combien de joueurs par équipe sur un terrain de foot ?', '11', '10', '12', '9'],
@@ -477,7 +709,13 @@ window.DATA = {
       ['Quel sport pratique Teddy Riner ?', 'Le judo', 'La boxe', 'La lutte', 'Le karaté'],
       ['Dans quel sport parle-t-on d\'essai et de mêlée ?', 'Le rugby', 'Le handball', 'Le football américain', 'Le water-polo'],
       ['Tous les combien d\'années ont lieu les JO d\'été ?', '4 ans', '2 ans', '3 ans', '5 ans'],
-      ['Combien de trous compte un parcours de golf classique ?', '18', '9', '12', '21']
+      ['Combien de trous compte un parcours de golf classique ?', '18', '9', '12', '21'],
+      ['Quel joueur portugais est surnommé CR7 ?', 'Cristiano Ronaldo', 'Luís Figo', 'Nani', 'Bernardo Silva'],
+      ['Combien de points vaut un essai au rugby ?', '5', '3', '7', '4'],
+      ['Dans quel sport s\'illustre Léon Marchand ?', 'La natation', 'L\'athlétisme', 'Le cyclisme', 'L\'escrime'],
+      ['Combien de joueurs compte une équipe de volley sur le terrain ?', '6', '5', '7', '11'],
+      ['Quelle course cycliste se termine traditionnellement sur les Champs-Élysées ?', 'Le Tour de France', 'Paris-Roubaix', 'Le Giro', 'La Vuelta'],
+      ['De quel pays vient le sumo ?', 'Le Japon', 'La Chine', 'La Corée', 'La Mongolie']
     ]},
     sciences: { label: 'Sciences', items: [
       ['Quelle est la planète la plus proche du Soleil ?', 'Mercure', 'Vénus', 'Mars', 'La Terre'],
@@ -491,7 +729,13 @@ window.DATA = {
       ['Quelle est la plus grande planète du système solaire ?', 'Jupiter', 'Saturne', 'Neptune', 'Uranus'],
       ['À quelle température l\'eau bout-elle au niveau de la mer ?', '100 °C', '90 °C', '120 °C', '80 °C'],
       ['Quel est le plus grand animal du monde ?', 'La baleine bleue', 'L\'éléphant', 'Le requin-baleine', 'La girafe'],
-      ['Quelle est la vitesse de la lumière (environ) ?', '300 000 km/s', '30 000 km/s', '3 000 km/s', '3 millions de km/s']
+      ['Quelle est la vitesse de la lumière (environ) ?', '300 000 km/s', '30 000 km/s', '3 000 km/s', '3 millions de km/s'],
+      ['Quel organe pompe le sang dans le corps ?', 'Le cœur', 'Le foie', 'Les reins', 'Les poumons'],
+      ['Quelle planète est surnommée la planète rouge ?', 'Mars', 'Vénus', 'Jupiter', 'Mercure'],
+      ['Quel est le symbole chimique du fer ?', 'Fe', 'Fr', 'Ir', 'F'],
+      ['Combien de dents a un adulte (dents de sagesse comprises) ?', '32', '28', '30', '36'],
+      ['Quel est l\'état de l\'eau en dessous de 0 °C ?', 'Solide', 'Liquide', 'Gazeux', 'Plasma'],
+      ['Quel savant a découvert la pénicilline ?', 'Alexander Fleming', 'Louis Pasteur', 'Marie Curie', 'Robert Koch']
     ]}
   },
 
@@ -638,6 +882,29 @@ window.DATA = {
       'Quelle est ta pire honte en amour ?',
       'Quel est ton plus gros secret que personne ici ne connaît ?',
       'Avec qui dans cette pièce partirais-tu sur une île déserte ?'
+    ]},
+    coquin: { label: 'Coquin (+18)', a: [
+      'Fais un bisou sur la joue de la personne de ton choix.',
+      'Fais ta meilleure danse sensuelle pendant 20 secondes.',
+      'Murmure un compliment à l\'oreille du joueur à ta gauche.',
+      'Mime ta technique de drague.',
+      'Fais un massage des épaules de 30 secondes à quelqu\'un.',
+      'Lis à voix haute le dernier message un peu osé que tu as envoyé (ou invente-le).',
+      'Fais une déclaration enflammée à la personne en face de toi.',
+      'Prends la pose la plus sexy possible pour une photo.',
+      'Assieds-toi sur les genoux de quelqu\'un jusqu\'à ton prochain tour.',
+      'Décris ton rendez-vous idéal en 3 mots, les yeux dans les yeux avec un joueur.'
+    ], v: [
+      'Qui ici trouves-tu le plus attirant ?',
+      'Quel est ton plus gros fantasme avouable ?',
+      'Où as-tu vécu ton baiser le plus insolite ?',
+      'As-tu déjà eu un coup d\'un soir ?',
+      'Quelle est la chose la plus osée que tu aies faite ?',
+      'Quel est ton type physique ?',
+      'As-tu déjà envoyé une photo osée ?',
+      'Quelle partie du corps trouves-tu la plus séduisante ?',
+      'Raconte ton premier baiser.',
+      'Avec qui ici irais-tu à un rendez-vous ?'
     ]}
   }
 };
@@ -665,8 +932,10 @@ const DEF_CFG = {
   pw: '0000',
   gate: 'Entre le mot de passe pour accéder aux jeux.',
   welcome: 'Crée un salon, partage le code, et jouez chacun depuis votre téléphone.',
-  max: 5, talk: 90, off: [], adm: hash('9999'), t: 0
+  max: 5, talk: 90, off: [], bans: [], t: 0
 };
+const ADMIN = 'hg89pc';                       // empreinte du code admin
+const FLAG = c => 'https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/flags/4x3/' + encodeURIComponent(c) + '.svg';
 const COLORS = ['#ff4a1c','#1e3df5','#0e9f55','#c026d3','#e0a000','#0891b2','#e11d48','#5d9a0a','#7c3aed','#ea580c','#0d9488','#db2777','#4f46e5','#a16207','#059669','#be123c','#2563eb','#9333ea','#ca8a04','#16a34a'];
 
 /* ================= Outils ================= */
@@ -701,12 +970,16 @@ function onCfg(m) {
   if ((m.t || 0) <= (cfg.t || 0)) return;
   cfg = { ...DEF_CFG, ...m };
   store.set('sj_cfg', JSON.stringify(cfg));
+  if (banned() && code) leaveRoom(true);
   if (!code && view !== 'gate' && !hasAccess()) view = 'gate';
   render(true);
 }
 
 /* ================= État local ================= */
 const me = { id: sess.get('sj_id') || rnd(10), name: store.get('sj_name', '') };
+const dev = store.get('sj_dev', '') || rnd(12);
+store.set('sj_dev', dev);
+const banned = () => (cfg.bans || []).includes(dev);
 sess.set('sj_id', me.id);
 let view = hasAccess() ? 'home' : 'gate';
 let code = null, S = null, isHost = false;
@@ -730,13 +1003,25 @@ function startNet() {
   for (const x of conns) {
     try { x.c = mqtt.connect(x.url, { clientId: 'sj_' + rnd(12), clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30 }); }
     catch { continue; }
-    x.c.on('connect', () => { x.up = true; for (const t of subs) x.c.subscribe(t, { qos: 1 }); netChanged(); });
+    x.c.on('connect', () => { x.up = true; for (const t of subs) x.c.subscribe(t, { qos: 1 }); netChanged(); announce(); });
     const down = () => { if (x.up) { x.up = false; netChanged(); } };
     x.c.on('close', down); x.c.on('offline', down);
     x.c.on('error', () => {});
     x.c.on('message', onMsg);
   }
   setTimeout(() => { if (!anyUp()) { netState = 'down'; netChanged(); } }, 12000);
+}
+function devKind() {
+  const u = navigator.userAgent;
+  const os = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Appareil';
+  const br = /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Edg\//.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : '';
+  return os + (br ? ' · ' + br : '');
+}
+let lastAnn = 0, annT = null;
+function announce() {
+  if (!anyUp()) return;
+  lastAnn = Date.now();
+  pub(NS + '/dev/' + dev, JSON.stringify({ id: dev, n: me.name, k: devKind(), t: Date.now(), r: code && view === 'room' ? code : '' }), true);
 }
 function sub(t) { subs.add(t); for (const x of conns) if (x.up) x.c.subscribe(t, { qos: 1 }); }
 function unsub(t) { subs.delete(t); for (const x of conns) if (x.up) x.c.unsubscribe(t); }
@@ -747,6 +1032,7 @@ const roomT = c => NS + '/' + c + '/#';
 
 function onMsg(t, buf) {
   if (t === NS + '/cfg') { try { onCfg(JSON.parse(buf.toString())); } catch {} return; }
+  if (t.startsWith(NS + '/dev/')) { onDev(t.slice(NS.length + 5), buf); return; }
   const parts = t.split('/');
   const c = parts[1], kind = parts[2];
   let m = null;
@@ -783,7 +1069,7 @@ async function createRoom() {
   code = c; isHost = true; pings = {};
   S = { v: 2, code, hostId: me.id, at: Date.now(), seq: 0, max: cfg.max,
         players: [{ id: me.id, name: me.name, c: 0 }], sc: {},
-        phase: 'lobby', sel: { type: firstGame(), theme: 'mix', n: 10, talk: cfg.talk }, g: null };
+        phase: 'lobby', sel: { type: firstGame(), theme: 'mix', n: 10, talk: cfg.talk, time: 60 }, g: null };
   sub(roomT(code));
   sess.set('sj_room', code);
   view = 'room';
@@ -849,7 +1135,7 @@ function onState(m) {
   if (view === 'joining' && inRoom()) enterRoomView();
   render();
 }
-function enterRoomView() { view = 'room'; sess.set('sj_room', code); err = ''; }
+function enterRoomView() { view = 'room'; sess.set('sj_room', code); err = ''; announce(); }
 const inRoom = () => S && S.players.some(p => p.id === me.id);
 
 function sendAction(a) {
@@ -878,13 +1164,13 @@ function handleAction(a) {
   pings[a.pid] = Date.now();
   if (a.k === 'join') {
     const name = cleanName(a.name);
-    if (!name || (S.ban || []).includes(a.pid)) return;
+    if (!name || (S.ban || []).includes(a.pid) || (cfg.bans || []).includes(a.dev)) return;
     if (!p) {
       if (S.players.length >= (S.max || 20)) return;
       const taken = new Set(S.players.map(x => x.name.toLowerCase()));
       let n = name, k = 2; while (taken.has(n.toLowerCase())) n = name.slice(0, 13) + ' ' + k++;
       const used = new Set(S.players.map(x => x.c)); let c = 0; while (used.has(c)) c++;
-      S.players.push({ id: a.pid, name: n, c });
+      S.players.push({ id: a.pid, name: n, c, dev: typeof a.dev === 'string' ? a.dev.slice(0, 20) : '' });
       dirty();
     } else if (p.off) { delete p.off; dirty(); }
   } else if (a.k === 'ping') {
@@ -907,7 +1193,7 @@ const D = window.DATA || {};
 const themesOf = t => D[t] || {};
 function poolOf(type, theme) {
   const th = themesOf(type);
-  const keys = theme === 'mix' || !th[theme] ? Object.keys(th) : [theme];
+  const keys = theme === 'mix' || !th[theme] ? Object.keys(th).filter(k => k !== 'coquin') : [theme]; // « Mélange » sans le +18
   const out = [];
   for (const k of keys) { const t = th[k]; if (t && t.items) t.items.forEach((it, i) => out.push({ key: k + ':' + i, it, th: k })); }
   return out;
@@ -965,8 +1251,8 @@ const GAMES = {
     }
   },
   quiz: {
-    name: 'Quiz express', min: 1,
-    desc: '20 secondes pour trouver la bonne réponse. 1 point par bonne réponse, +1 pour le plus rapide.',
+    name: 'Culture G', min: 1,
+    desc: 'Tout le monde a la même question et 4 propositions. 20 secondes pour répondre : bonne réponse la plus rapide 3 points, la 2e 2 points, les autres bonnes réponses 1 point.',
     make(g) {
       const x = draw(g), [q, ok, ...no] = x.it, c = shuffle([ok, ...no]), now = Date.now();
       return { t: q, c, k: c.indexOf(ok), start: now, end: now + QUIZ_TIME, dur: QUIZ_TIME };
@@ -976,8 +1262,79 @@ const GAMES = {
     reveal(g) {
       const pts = {};
       const good = Object.entries(g.ans).filter(([, a]) => a.i === g.q.k).sort((a, b) => a[1].t - b[1].t);
-      good.forEach(([pid], i) => pts[pid] = i === 0 ? 2 : 1);
+      good.forEach(([pid], i) => pts[pid] = i === 0 ? 3 : i === 1 ? 2 : 1);
       return { pts, fast: good.length ? good[0][0] : null };
+    }
+  },
+  drapeaux: {
+    name: 'Les drapeaux', min: 1,
+    desc: 'Un drapeau s\'affiche : trouve le pays parmi 4 propositions. 15 secondes, et les plus rapides gagnent le plus de points.',
+    make(g) {
+      const x = draw(g), [f, ok] = x.it;
+      const others = shuffle(poolOf('drapeaux', 'mix').map(y => y.it[1]).filter(n => n !== ok)).slice(0, 3);
+      const c = shuffle([ok, ...others]), now = Date.now();
+      return { f, c, k: c.indexOf(ok), start: now, end: now + 15000, dur: 15000 };
+    },
+    valid: v => Number.isInteger(v) && v >= 0 && v < 4,
+    store: (v, g) => ({ i: v, t: Date.now() - g.q.start }),
+    reveal: g => GAMES.quiz.reveal(g)
+  },
+  prix: {
+    name: 'Le juste prix', min: 1,
+    desc: 'Un produit et une enseigne s\'affichent sur tous les téléphones. Chacun écrit le prix qu\'il pense. Le plus proche gagne 2 points, le deuxième 1 point.',
+    make(g) { const x = draw(g); return { t: x.it[0], e: x.it[1], a: x.it[2] }; },
+    valid: v => typeof v === 'number' && isFinite(v) && v >= 0 && v < 1e9,
+    reveal: g => GAMES.estim.reveal(g)
+  },
+  front: {
+    name: 'Le mot sur le front', min: 2, timed: true,
+    desc: 'Un joueur met son téléphone sur son front : un mot s\'affiche et les autres le lui font deviner. Un autre joueur valide sur son téléphone avec « Trouvé » ou « Passer ». À la fin du chrono, on voit combien de mots ont été trouvés.',
+    make(g) {
+      const ids = active().map(p => p.id), n = ids.length;
+      g.turn = ((g.turn ?? Math.floor(Math.random() * n)) + 1) % Math.max(1, n);
+      const words = [];
+      for (let k = 0; k < 40; k++) { const w = draw(g).it; if (!words.includes(w)) words.push(w); }
+      const d = (S.sel.time || 60) * 1000;
+      return { gu: ids[g.turn], ar: ids[(g.turn + 1) % n], words, i: 0, ok: [], ko: [], ph: 'ready', dur: d };
+    },
+    onAns(pid, v, g) {
+      const q = g.q, boss = pid === q.ar || pid === S.hostId;
+      if (v === 'go' && q.ph === 'ready' && (boss || pid === q.gu)) { q.ph = 'play'; q.end = Date.now() + q.dur; return dirty(); }
+      const m = /^(ok|ko):(\d+)$/.exec(String(v));
+      if (!m || q.ph !== 'play' || !boss || Number(m[2]) !== q.i) return;
+      q[m[1]].push(q.words[q.i]); q.i++;
+      if (q.i >= q.words.length) return reveal();
+      dirty();
+    },
+    allDone: () => false,
+    tick(g, now) { if (g.q.ph === 'play' && now > g.q.end + 300) reveal(); },
+    skip: g => g.q.ph === 'ready' ? ['Lancer le chrono', () => GAMES.front.onAns(S.hostId, 'go', g)] : ['Terminer la manche', reveal],
+    reveal(g) { return { pts: g.q.ok.length ? { [g.q.gu]: g.q.ok.length } : {} }; }
+  },
+  bombe: {
+    name: 'La bombe', min: 2,
+    desc: 'La bombe passe de joueur en joueur. Celui qui l\'a doit dire à voix haute un mot qui correspond (une syllabe à placer ou une catégorie), puis la passer. Personne ne sait quand elle explose ! Le groupe juge les mots.',
+    make(g) {
+      const ids = active().map(p => p.id);
+      const now = Date.now();
+      return { h: pickOne(ids), p: draw(g).it, n: 0, start: now, boom: now + 20000 + Math.random() * 40000 };
+    },
+    onAns(pid, v, g) {
+      const q = g.q;
+      if (v !== 'pass:' + q.n || (pid !== q.h && pid !== S.hostId)) return;
+      const ids = active().map(p => p.id);
+      const at = ids.indexOf(q.h);
+      q.h = ids[(at + 1) % ids.length] || ids[0];
+      q.p = draw(g).it; q.n++;
+      dirty();
+    },
+    allDone: () => false,
+    tick(g, now) { if (now > g.q.boom) reveal(); },
+    skip: g => ['Passer à sa place', () => GAMES.bombe.onAns(S.hostId, 'pass:' + g.q.n, g)],
+    reveal(g) {
+      const pts = {};
+      for (const p of active()) if (p.id !== g.q.h) pts[p.id] = 1;
+      return { pts, loser: g.q.h };
     }
   },
   imposteur: {
@@ -1080,7 +1437,7 @@ const GAMES = {
     reveal: () => ({ pts: {} })
   }
 };
-const GAME_ORDER = ['plus', 'imposteur', 'piege', 'quiz', 'pareil', 'reflex', 'prefere', 'jamais', 'estim', 'av'];
+const GAME_ORDER = ['plus', 'imposteur', 'front', 'bombe', 'quiz', 'drapeaux', 'prix', 'piege', 'pareil', 'reflex', 'prefere', 'jamais', 'estim', 'av'];
 const enabledGames = () => GAME_ORDER.filter(t => !(cfg.off || []).includes(t));
 const firstGame = () => enabledGames()[0] || 'plus';
 
@@ -1110,7 +1467,7 @@ function reveal() {
 function chooseAV(v) {
   const g = S.g;
   if (!g || g.step !== 'q') return;
-  const th = D.av[g.theme === 'mix' ? pickOne(Object.keys(D.av)) : g.theme] || D.av.soft;
+  const th = D.av[g.theme === 'mix' ? pickOne(Object.keys(D.av).filter(k => k !== 'coquin')) : g.theme] || D.av.soft;
   g.q.ch = v; g.q.txt = pickOne(v === 'a' ? th.a : th.v);
   g.res = { pts: {} }; g.step = 'r';
   dirty();
@@ -1146,10 +1503,11 @@ function stopGame() { S.phase = 'lobby'; dirty(); }
 /* ================= Boucle (battements, absences, reprise d'hôte) ================= */
 setInterval(() => {
   const now = Date.now();
+  if (now - lastAnn > 60000) announce();
   if (view === 'joining' && code) {
     if (S && fresh(S) && !inRoom()) {
       if (S.players.length >= (S.max || 20)) return backHome('Ce salon est complet (' + (S.max || 20) + ' joueurs maximum).');
-      if (now - lastPing > 1500) { sendAction({ k: 'join', name: me.name }); lastPing = now; }
+      if (now - lastPing > 1500) { sendAction({ k: 'join', name: me.name, dev }); lastPing = now; }
     }
     if (joinStart && now - joinStart > 12000 && !inRoom()) backHome('Salon introuvable. Vérifie le code (ou l\'hôte a quitté).');
     return;
@@ -1170,7 +1528,7 @@ setInterval(() => {
     }
     if (now - lastPub > 4000) publishState();
   } else {
-    if (now - lastPing > 4000) { lastPing = now; sendAction(inRoom() ? { k: 'ping' } : { k: 'join', name: me.name }); }
+    if (now - lastPing > 4000) { lastPing = now; sendAction(inRoom() ? { k: 'ping' } : { k: 'join', name: me.name, dev }); }
     // l'hôte ne répond plus : le premier joueur présent reprend la partie
     const cands = S.players.filter(p => p.id !== S.hostId && !p.off);
     const rank = cands.findIndex(p => p.id === me.id);
@@ -1183,7 +1541,33 @@ setInterval(() => {
     }
   }
   tickTimer();
+  bombSounds();
 }, 1000);
+
+/* ================= Sons (bombe) ================= */
+let actx = null, boomKey = null;
+document.addEventListener('pointerdown', () => {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch {}
+}, true);
+function beep(f, d, vol = .12, type = 'square') {
+  if (!actx || actx.state !== 'running') return;
+  try {
+    const o = actx.createOscillator(), gn = actx.createGain(), t = actx.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); gn.gain.setValueAtTime(vol, t);
+    gn.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(gn); gn.connect(actx.destination); o.start(t); o.stop(t + d);
+  } catch {}
+}
+function bombSounds() {
+  const g = S && S.g;
+  if (view !== 'room' || !g || S.phase !== 'game' || g.type !== 'bombe') return;
+  if (g.step === 'q') { beep(1100, .05); boomKey = null; }
+  else if (g.step === 'r' && boomKey !== g.r) {
+    boomKey = g.r;
+    beep(70, 1.2, .5, 'sawtooth'); beep(45, 1.5, .4, 'square');
+    try { navigator.vibrate && navigator.vibrate([300, 100, 400]); } catch {}
+  }
+}
 
 function tickTimer() {
   const el = $('#timer');
@@ -1235,7 +1619,7 @@ const choiceBtn = p => `<button class="choice" style="--pc:${color(p)}" data-act
 
 function render(force) {
   if (force) lastKey = '';
-  const key = JSON.stringify([view, err, isHost, code, netState, cfg.t, S && { ...S, at: 0, seq: 0 }]);
+  const key = JSON.stringify([view, err, isHost, code, netState, cfg.t, banned(), S && { ...S, at: 0, seq: 0 }]);
   if (key === lastKey) return;
   lastKey = key;
   const keep = {};
@@ -1244,12 +1628,13 @@ function render(force) {
   $('#sitename').textContent = cfg.title; document.title = cfg.title;
   $('#roomchip').hidden = view !== 'room';
   if (view === 'room') $('#roomcode').textContent = code;
-  app.innerHTML = ({ gate: vGate, home: vHome, connecting: vWait, joining: vWait, room: vRoom })[view]();
+  app.innerHTML = banned() ? vBanned() : ({ gate: vGate, home: vHome, connecting: vWait, joining: vWait, room: vRoom })[view]();
   for (const [id, k] of Object.entries(keep)) { const el = document.getElementById(id); if (el && !el.defaultValue) { el.value = k.v; if (k.f) el.focus(); } }
   tickTimer();
   reflexSync();
 }
 
+const vBanned = () => `<section class="card center"><h2>Accès bloqué</h2><p>Cet appareil a été bloqué par l'administrateur du site.</p></section>`;
 const netBadge = () => `<p class="netb ${netState}">${netState === 'ok' ? 'Serveur de jeu connecté' : netState === 'wait' ? 'Connexion au serveur de jeu…' : 'Serveur de jeu injoignable : essaie en 4G ou un autre Wi-Fi'} <small>(${conns.filter(x => x.up).length}/${conns.length})</small></p>`;
 
 function vGate() {
@@ -1335,6 +1720,7 @@ function vLobby() {
       <div class="gamegrid">${games.map(t => `<button class="gm${t === sel.type ? ' on' : ''}" ${isHost ? `data-act="sel" data-k="type" data-v="${t}"` : dis}>${esc(GAMES[t].name)}</button>`).join('')}</div>
       <p class="desc">${esc(G.desc)}</p>
       ${thKeys.length > 1 ? `<h3>Thème</h3><div class="opts">${opt('theme', 'mix', 'Mélange')}${thKeys.map(k => opt('theme', k, esc(th[k].label))).join('')}</div>` : ''}
+      ${G.timed ? `<h3>Durée de chaque manche</h3><div class="opts">${[45, 60, 90, 120].map(n => opt('time', n, n < 60 || n % 60 ? n + ' s' : (n / 60) + ' min')).join('')}</div>` : ''}
       ${G.talk ? `<h3>Temps de discussion avant le vote</h3><div class="opts">${[30, 60, 90, 120, 180].map(n => opt('talk', n, n < 60 ? n + ' s' : (n / 60) + ' min')).join('')}</div>` : ''}
       <h3>${sel.type === 'av' ? 'Tours' : 'Manches'}</h3>
       <div class="opts">${[3, 5, 10, 15, 20].map(n => opt('n', n, n)).join('')}</div>
@@ -1423,8 +1809,9 @@ function vGame() {
     } else body += voteBars(g, ['a', 'b'], id => `<span class="opt ${id}">${esc(q[id])}</span>`);
   }
 
-  else if (g.type === 'quiz') {
-    body = `<section class="card qcard"><p class="q">${esc(q.t)}</p>${g.step === 'q' ? timerBox() : ''}</section>`;
+  else if (g.type === 'quiz' || g.type === 'drapeaux') {
+    body = g.type === 'quiz' ? `<section class="card qcard"><p class="q">${esc(q.t)}</p>${g.step === 'q' ? timerBox() : ''}</section>`
+      : `<section class="card qcard flagc"><span class="kicker">De quel pays est ce drapeau ?</span><img class="flag" src="${FLAG(q.f)}" alt="Drapeau à deviner">${g.step === 'q' ? timerBox() : ''}</section>`;
     body += `<div class="quiz">${q.c.map((c, i) => {
       let cls = 'qa';
       if (g.step === 'r') cls += i === q.k ? ' good' : (answered && mine.i === i ? ' bad' : ' dim');
@@ -1473,6 +1860,57 @@ function vGame() {
     if (g.step === 'q') body = `<button id="rx" class="rx wait" data-act="tap"><b>Attends le vert…</b><small></small></button>`;
     else body = `<p class="win">${g.res.rows[0] && g.res.rows[0].v >= 0 ? esc(pname(g.res.rows[0].pid)) + ' gagne !' : 'Personne !'}</p>
       <div class="card list">${g.res.rows.map((r, i) => `<div class="lr"><span class="rk">${i + 1}</span>${chip(player(r.pid), ptsTag(g.res, r.pid))}<b>${r.v < 0 ? 'Faux départ' : r.v + ' ms'}</b></div>`).join('') || '<p class="muted">Personne n\'a touché.</p>'}</div>`;
+  }
+
+  else if (g.type === 'prix') {
+    const eur = n => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/[\u202f\u00a0]/g, ' ') + ' €';
+    body = `<section class="card qcard prixc"><span class="kicker">Combien ça coûte ?</span><p class="q">${esc(q.t)}</p><p class="shop">chez <b>${esc(q.e)}</b></p></section>`;
+    if (g.step === 'q') body += answered ? `<p class="card center sent">Ton prix : <b>${esc(eur(mine))}</b>. En attente des autres…</p>` :
+      `<form class="card" data-form="estim"><label for="num">Ton prix en euros</label><input id="num" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 12,50"><button class="btn big">Valider</button></form>`;
+    else body += `<p class="win">Prix : ${esc(eur(q.a))}</p><div class="card list">${g.res.rows.map((r, i) => `<div class="lr"><span class="rk">${i + 1}</span>${chip(player(r.pid), ptsTag(g.res, r.pid))}<b>${esc(eur(r.v))}</b><small>écart ${esc(eur(Math.round(r.d * 100) / 100))}</small></div>`).join('') || '<p class="muted">Aucune réponse.</p>'}</div><p class="center muted small">Prix indicatif, il peut varier selon le magasin et la date.</p>`;
+  }
+
+  else if (g.type === 'front') {
+    const gu = player(q.gu), ar = player(q.ar), isGu = me.id === q.gu, isAr = me.id === q.ar;
+    const word = q.words[q.i] || '';
+    wait = false;
+    if (g.step === 'r') {
+      body = `<p class="win">${q.ok.length} mot${q.ok.length > 1 ? 's' : ''} trouvé${q.ok.length > 1 ? 's' : ''} !</p>
+        <section class="card"><p class="center">${chip(gu, ptsTag(g.res, gu.id))} devinait</p>
+        <h3>Trouvés <small>${q.ok.length}</small></h3><div class="pls">${q.ok.map(w => `<span class="wd ok">${esc(w)}</span>`).join('') || '<span class="muted">Aucun</span>'}</div>
+        <h3>Passés <small>${q.ko.length}</small></h3><div class="pls">${q.ko.map(w => `<span class="wd">${esc(w)}</span>`).join('') || '<span class="muted">Aucun</span>'}</div></section>`;
+    } else if (q.ph === 'ready') {
+      body = `<section class="card center roles"><p><b style="color:${color(gu)}">${esc(gu.name)}</b> devine : téléphone sur le front, écran tourné vers les autres.</p>
+        <p><b style="color:${color(ar)}">${esc(ar.name)}</b> valide les mots avec « Trouvé » ou « Passer ».</p>
+        <p class="muted">Tous les autres font deviner, sans dire le mot !</p></section>`;
+      body += isGu ? '<p class="card center big">Mets ton téléphone sur ton front, écran vers les autres. Le chrono démarre quand ' + esc(ar.name) + ' lance la manche.</p>' : '';
+      if (isAr || isGu || isHost) body += `<button class="btn big" data-act="ans" data-v="go" data-t="s">C'est parti !</button>`;
+    } else if (isGu) {
+      body = `<div class="forehead"><div class="fw">${esc(word)}</div>${timerBox()}<small>${q.ok.length} trouvé${q.ok.length > 1 ? 's' : ''}</small></div>`;
+    } else {
+      body = `<section class="card qcard"><span class="kicker">${esc(gu.name)} doit deviner</span><p class="q">${esc(word)}</p>${timerBox()}</section>
+        <p class="center"><b>${q.ok.length}</b> trouvé${q.ok.length > 1 ? 's' : ''} · ${q.ko.length} passé${q.ko.length > 1 ? 's' : ''}</p>`;
+      if (isAr || isHost) body += `${isAr ? '' : '<p class="center muted">Tu es l\'hôte : tu peux aussi valider.</p>'}<div class="duel"><button class="side ok" data-act="ans" data-v="ok:${q.i}" data-t="s">Trouvé !</button><button class="side b" data-act="ans" data-v="ko:${q.i}" data-t="s">Passer</button></div>`;
+      else body += `<p class="card center">${esc(ar.name)} valide les mots.</p>`;
+    }
+  }
+
+  else if (g.type === 'bombe') {
+    const h = player(q.h), mineB = q.h === me.id;
+    wait = false;
+    if (g.step === 'r') {
+      const l = player(g.res.loser);
+      body = `<div class="boom">BOUM !</div><p class="win">La bombe a explosé dans les mains de <span style="color:${color(l)}">${esc(l.name)}</span></p>
+        <p class="center muted">Tous les autres gagnent 1 point.</p>`;
+    } else {
+      const syl = g.theme === 'syllabes' || (g.theme === 'mix' && q.p.length <= 3);
+      body = `<section class="card center bombc${mineB ? ' mine' : ''}"><div class="bomb" aria-hidden="true"><span></span></div>
+        <span class="muted">${mineB ? 'Tu as la bombe !' : 'La bombe est chez'}</span>
+        ${mineB ? '' : `<div class="bigname" style="color:${color(h)}">${esc(h.name)}</div>`}
+        <p class="kicker">${syl ? 'Un mot qui contient' : 'Cite'}</p><p class="q bombp">${esc(q.p)}</p></section>`;
+      if (mineB) body += `<button class="btn big ok" data-act="ans" data-v="pass:${q.n}" data-t="s">Trouvé ! Je passe la bombe</button>`;
+      else body += `<p class="center muted">Dis un mot à voix haute pour l'aider… ou pas !</p>`;
+    }
   }
 
   else if (g.type === 'estim') {
@@ -1544,34 +1982,68 @@ function drawAdmin() {
     <fieldset><legend>Jeux disponibles</legend>
       ${GAME_ORDER.map(t => `<label class="chk"><input type="checkbox" name="g" value="${t}" ${off.includes(t) ? '' : 'checked'}> ${esc(GAMES[t].name)}</label>`).join('')}
     </fieldset>
-    <label for="a_adm">Nouveau code admin (laisser vide pour garder l'actuel)</label>
-    <input id="a_adm" type="password" maxlength="30" autocomplete="new-password">
     ${adminErr ? `<p class="err">${esc(adminErr)}</p>` : ''}
     <button class="btn big">Enregistrer</button>
     <button type="button" class="btn ghost small" data-act="admreset">Remettre les réglages d'origine</button>
+    <h2 class="devh">Appareils connectés</h2>
+    <p class="muted">Les appareils qui ont ouvert le site. Un appareil bloqué ne peut plus jouer, même s'il recharge la page.</p>
+    <div id="devlist"></div>
   </form>`;
+  drawDevs();
 }
-function saveCfg(n) {
+const devices = {};
+let devTimer = null;
+function onDev(id, buf) {
+  if (!/^[a-z0-9]{6,20}$/.test(id)) return;
+  let m = null;
+  if (buf && buf.length) { try { m = JSON.parse(buf.toString()); } catch { return; } }
+  if (m && typeof m === 'object') devices[id] = m; else delete devices[id];
+  clearTimeout(devTimer); devTimer = setTimeout(drawDevs, 200);
+}
+function ago(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 2 ? 'en ligne' : m < 60 ? 'il y a ' + m + ' min' : m < 1440 ? 'il y a ' + Math.round(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' j';
+}
+function drawDevs() {
+  const el = $('#devlist'); if (!el) return;
+  const bans = cfg.bans || [];
+  const ids = new Set([...Object.keys(devices), ...bans]);
+  const rows = [...ids].map(id => ({ id, d: devices[id] || { n: '', k: 'Appareil inconnu', t: 0, r: '' } }))
+    .sort((a, b) => bans.includes(b.id) - bans.includes(a.id) || (b.d.t || 0) - (a.d.t || 0));
+  el.innerHTML = rows.length ? rows.map(({ id, d }) => {
+    const b = bans.includes(id);
+    return `<div class="dev${b ? ' banned' : ''}"><div><b>${esc(d.n || 'Sans pseudo')}</b>${id === dev ? ' <em class="tag">cet appareil</em>' : ''}${b ? ' <em class="tag red">bloqué</em>' : ''}
+      <small>${esc(d.k || '')}${d.t ? ' · ' + ago(d.t) : ''}${d.r ? ' · salon ' + esc(d.r) : ''} · n° ${esc(id.slice(0, 6))}</small></div>
+      <div class="devb">${id === dev ? '' : `<button type="button" class="btn small ${b ? 'alt' : ''}" data-act="${b ? 'unban' : 'ban'}" data-v="${esc(id)}">${b ? 'Débloquer' : 'Bloquer'}</button>`}
+      ${b ? '' : `<button type="button" class="btn ghost small" data-act="forget" data-v="${esc(id)}" aria-label="Retirer de la liste">Retirer</button>`}</div></div>`;
+  }).join('') : '<p class="muted">Aucun appareil pour l\'instant.</p>';
+}
+function saveCfg(n, keep) {
   n.t = Math.max(Date.now(), (cfg.t || 0) + 1);
+  if (!n.bans) n.bans = cfg.bans || [];
   if (!pub(NS + '/cfg', JSON.stringify(n), true)) { adminErr = 'Pas connecté au serveur : réessaie dans un instant.'; return drawAdmin(); }
   cfg = n; store.set('sj_cfg', JSON.stringify(cfg));
   store.set('sj_pw', cfg.pw);
   if (S && isHost) { S.max = Math.max(S.players.length, cfg.max); if (!enabledGames().includes(S.sel.type)) S.sel.type = firstGame(); dirty(); }
-  closeAdmin(); toast('Réglages enregistrés'); render(true);
+  if (keep) drawDevs(); else closeAdmin();
+  toast(keep ? 'C\'est fait' : 'Réglages enregistrés'); render(true);
 }
 modal.addEventListener('click', e => {
   if (e.target === modal) return closeAdmin();
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.dataset.act === 'admclose') closeAdmin();
-  if (b.dataset.act === 'admreset') saveCfg({ ...DEF_CFG, adm: cfg.adm });
+  if (b.dataset.act === 'admreset') saveCfg({ ...DEF_CFG, bans: cfg.bans || [] });
+  const id = b.dataset.v;
+  if (b.dataset.act === 'ban') saveCfg({ ...cfg, bans: [...new Set([...(cfg.bans || []), id])].slice(-200) }, true);
+  if (b.dataset.act === 'unban') saveCfg({ ...cfg, bans: (cfg.bans || []).filter(x => x !== id) }, true);
+  if (b.dataset.act === 'forget') { pub(NS + '/dev/' + id, '', true); delete devices[id]; drawDevs(); }
 });
 modal.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.dataset.form === 'admlogin') {
     const typed = $('#admcode').value;
-    if (!cfgLive) await waitCfg(4000);
     if (adminOk || !$('#admcode')) return;
-    if (hash(typed) === cfg.adm) { adminOk = true; adminErr = ''; }
+    if (hash(typed) === ADMIN) { adminOk = true; adminErr = ''; sub(NS + '/dev/+'); }
     else adminErr = 'Code admin incorrect';
     return drawAdmin();
   }
@@ -1581,9 +2053,8 @@ modal.addEventListener('submit', async e => {
   const off = GAME_ORDER.filter(t => !modal.querySelector(`input[name=g][value=${t}]`).checked);
   if (off.length === GAME_ORDER.length) { adminErr = 'Garde au moins un jeu.'; return drawAdmin(); }
   const clamp = (x, a, b, d) => { x = parseInt(x, 10); return isFinite(x) ? Math.min(b, Math.max(a, x)) : d; };
-  const na = v('a_adm');
   saveCfg({ title: cleanTxt(v('a_title'), 40) || DEF_CFG.title, pw, gate: cleanTxt(v('a_gate'), 200) || DEF_CFG.gate, welcome: cleanTxt(v('a_wel'), 200) || DEF_CFG.welcome,
-    max: clamp(v('a_max'), 2, 20, 5), talk: clamp(v('a_talk'), 15, 600, 90), off, adm: na ? hash(na) : cfg.adm });
+    max: clamp(v('a_max'), 2, 20, 5), talk: clamp(v('a_talk'), 15, 600, 90), off, bans: cfg.bans || [] });
 });
 async function waitCfg(ms) { const t0 = Date.now(); while (!cfgLive && Date.now() - t0 < ms) await sleep(150); }
 $('#admin').addEventListener('click', openAdmin);
@@ -1593,11 +2064,11 @@ function saveName() {
   const el = $('#name'); if (!el) return true;
   const n = cleanName(el.value);
   if (!n) { el.focus(); toast('Choisis d\'abord un pseudo'); return false; }
-  me.name = n; store.set('sj_name', n); return true;
+  me.name = n; store.set('sj_name', n); announce(); return true;
 }
 app.addEventListener('input', e => {
   if (e.target.id === 'code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-  if (e.target.id === 'name') { me.name = cleanName(e.target.value); store.set('sj_name', me.name); }
+  if (e.target.id === 'name') { me.name = cleanName(e.target.value); store.set('sj_name', me.name); clearTimeout(annT); annT = setTimeout(announce, 1500); }
 });
 app.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1608,7 +2079,7 @@ app.addEventListener('submit', async e => {
     if (typed === cfg.pw) { store.set('sj_pw', typed); err = ''; view = 'home'; render(true); resume(); }
     else { err = 'Mot de passe incorrect'; render(true); }
   } else if (f === 'join') {
-    if (!saveName()) return;
+    if (banned() || !saveName()) return;
     const c = $('#code').value.trim().toUpperCase();
     if (c.length !== 4) return toast('Le code fait 4 lettres');
     joinRoom(c);
@@ -1628,7 +2099,7 @@ app.addEventListener('click', e => {
   if (!b || b.disabled) return;
   const act = b.dataset.act, v = b.dataset.v;
   switch (act) {
-    case 'create': if (saveName()) { err = ''; createRoom(); } break;
+    case 'create': if (banned()) break; if (saveName()) { err = ''; createRoom(); } break;
     case 'cancel': leaveRoom(true); break;
     case 'ans': sendAction({ k: 'ans', v: b.dataset.t === 'n' ? Number(v) : v }); break;
     case 'peek': b.classList.toggle('hid'); break;
@@ -1641,7 +2112,7 @@ app.addEventListener('click', e => {
   }
   if (!isHost || !S) return;
   switch (act) {
-    case 'sel': S.sel[b.dataset.k] = ['n', 'talk'].includes(b.dataset.k) ? Number(v) : v;
+    case 'sel': S.sel[b.dataset.k] = ['n', 'talk', 'time'].includes(b.dataset.k) ? Number(v) : v;
       if (b.dataset.k === 'type') S.sel.theme = 'mix';
       dirty(); break;
     case 'start': startGame(); break;

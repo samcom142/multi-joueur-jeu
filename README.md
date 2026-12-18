@@ -3,22 +3,20 @@
 Site de jeux de soirée à plusieurs : chacun joue depuis son téléphone dans un salon (code à 4 lettres).
 Aucun compte, aucune inscription : un lien, le mot de passe, un pseudo, et c'est parti.
 
-## Jeux
-- **Qui est le plus…** : une question, on vote pour un joueur du salon (thèmes : Délire, Soirée, Amour, Avenir, Sans filtre).
-- **Tu préfères…** : deux choix impossibles.
-- **Quiz express** : 20 secondes, 4 réponses (Culture G, Géographie, Ciné & séries, Sport, Sciences).
-- **L'imposteur** : un joueur a un mot différent, à démasquer.
-- **Je n'ai jamais** : « Moi si ! » ou « Jamais », révélé à la fin.
-- **Le juste chiffre** : le plus proche de la bonne réponse gagne.
-- **Action ou vérité**.
-- **La question piège** : tout le monde répond à la même question sauf l'imposteur ; on lit les réponses, on débat, on vote.
-- **Esprit commun** : un thème, chacun écrit un mot ; 1 point par joueur qui a écrit pareil.
-- **Réflexes** : touche l'écran dès qu'il passe au vert.
+## Jeux (14)
+- **Qui est le plus…** : une question, on vote pour un joueur du salon.
+- **L'imposteur** : chacun a un mot secret, sauf l'imposteur ; discussion chronométrée puis vote.
+- **Le mot sur le front** : un joueur devine le mot affiché sur son téléphone (posé sur son front), un autre valide « Trouvé » / « Passer ».
+- **La bombe** : on se passe la bombe en trouvant un mot (syllabe ou catégorie) avant l'explosion.
+- **Culture G** : même question pour tous, 4 propositions, points selon la rapidité.
+- **Les drapeaux** : trouver le pays du drapeau.
+- **Le juste prix** : un produit, une enseigne ; le prix le plus proche gagne.
+- **La question piège**, **Esprit commun**, **Réflexes**, **Tu préfères…**, **Je n'ai jamais**, **Le juste chiffre**, **Action ou vérité**.
 
-L'imposteur : chacun voit son mot sur son téléphone, un minuteur de discussion (30 s à 3 min) tourne, puis chacun vote sur son écran.
+Thèmes Amour, Humour et Coquin (+18) dans plusieurs jeux. « Mélange » n'inclut jamais le thème +18.
 
 ## Espace admin
-Bouton **Admin** en haut (code admin par défaut : `9999`, à changer). On peut y modifier le nom du site, le mot de passe du site,
+Bouton **Admin** en haut (code admin : `0506`). On y voit les appareils qui ont ouvert le site et on peut les bloquer ou les débloquer. On peut aussi modifier le nom du site, le mot de passe du site,
 le message de l'écran d'accès, le message d'accueil, le nombre maximum de joueurs par salon (5 par défaut),
 le temps de discussion par défaut et les jeux disponibles.
 
